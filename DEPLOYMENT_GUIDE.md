@@ -9,15 +9,13 @@
 
 ## 2. Backend Deployment (`school-lms-api` on Vercel)
 - **Vercel Project**: `school-lms-api` (`prj_QS5DqWNoWQWrfX2xHmZcAXIxAzp2`, region `sin1`, framework `hono`).
-- **Sudah terkonfigurasi**: `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `CORS_ORIGINS`, `NODE_ENV=production`.
-- **Wajib ditambahkan oleh pemilik project di Vercel Environment Variables**:
-  - `DATABASE_URL` (Supabase Transaction Pooler port 6543, `?pgbouncer=true&connection_limit=1`)
-  - `DIRECT_URL` (Supabase Direct PostgreSQL port 5432)
-  - `SUPABASE_SERVICE_ROLE_KEY`
+- **Live Production URL**: `https://school-lms-api-five.vercel.app`
+- **Environment Variables Terpasang**: `DATABASE_URL` (pooler `aws-1-ap-southeast-1.pooler.supabase.com:6543`), `DIRECT_URL`, `SUPABASE_URL`, `SUPABASE_ANON_KEY`, `SUPABASE_SERVICE_ROLE_KEY`, `CORS_ORIGINS`.
 
 ## 3. Frontend Deployment (`school-lms-web` on Vercel)
 - **Vercel Project**: `school-lms-web` (`prj_ABgdXno4NBldE6q9tgtSp5C81xon`, region `sin1`, framework `nextjs`).
-- **Sudah terkonfigurasi**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_API_URL` (`https://school-lms-api.vercel.app`).
+- **Live Production URL**: `https://school-lms-web-kappa.vercel.app` (custom domain `lmssmart.com` / `www.lmssmart.com` menunggu DNS GoDaddy diarahkan ke Vercel).
+- **Environment Variables Terpasang**: `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_ANON_KEY`, `NEXT_PUBLIC_API_URL=https://school-lms-api-five.vercel.app`.
 
 ## 4. Post-Deploy Smoke Checks
 1. `GET <API_URL>/health` mengembalikan `200 OK` dan status DB sehat.
